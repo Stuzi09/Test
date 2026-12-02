@@ -173,7 +173,21 @@ const ROOMS = [
       "Es steht zur Weihnachtszeit oft auf dem Tisch und hat Zuckerguss.",
       "Das Wort besteht aus Lebkuchen und einem Wort für ein Gebäude."
     ],
-    success: "Der Teller ist leer, und im Flur geht das Licht an. Oben im Zimmer wartet das Fotoalbum."
+    success: "Der Teller ist leer. Durchs Fenster sieht man den Hof, und dort steht der Rentierzaun."
+  },
+  {
+    title: "Der Rentierzaun",
+    scene: "Draussen im Hof steht das Rentiergehege. Der Holzzaun ist alt geworden, und Knecht Ruprecht hat die Masse auf einen Schreibblock geschrieben: 15 Meter breit und 10 Meter lang. Dann kommt er ins Grübeln. Eine Frage steht darunter:",
+    question: "Wie viele Meter Holzzaun muss er für den neuen Zaun anfertigen?",
+    label: "Meter",
+    placeholder: "Zahl",
+    inputmode: "numeric",
+    answers: ["50", "50 Meter", "50m"],
+    hints: [
+      "Der Zaun läuft einmal rund um das Gehege.",
+      "Die gegenüberliegenden Seiten sind gleich lang."
+    ],
+    success: "Knecht Ruprecht legt den Schreibblock weg. Im Haus geht das Licht an, und oben im Zimmer wartet das Fotoalbum."
   },
   {
     title: "Das Fotoalbum",
@@ -250,7 +264,7 @@ function viewIntro() {
     <section class="card">
       <h1>Die Nacht vor Weihnachten</h1>
       <p class="lead">Heiligabend, kurz nach Mitternacht. Im alten Haus ist es still, nur der Ofen knackt. Der Weihnachtsmann war hier, hat aber sein Päckchen für dich liegen lassen und alle Türen hinter sich zugemacht.</p>
-      <p class="lead">Sieben Rätsel stehen zwischen dir und dem Päckchen. Du kommst nur weiter, wenn du das Rätsel im aktuellen Raum löst. Dein Fortschritt wird auf diesem Gerät gespeichert.</p>
+      <p class="lead">Acht Rätsel stehen zwischen dir und dem Päckchen. Du kommst nur weiter, wenn du das Rätsel im aktuellen Raum löst. Dein Fortschritt wird auf diesem Gerät gespeichert.</p>
       <button class="btn wide" data-action="start">Die Suche beginnt</button>
     </section>`;
 }
