@@ -116,6 +116,21 @@ const ROOMS = [
     success: "Der Tresor springt auf. Darin liegt ein Schlüssel mit rotem Band. Aus der Stube klingt leise ein Glöckchen herüber."
   },
   {
+    title: "Das Radio",
+    scene: "In der Stube läuft ein Radio, leise, obwohl niemand es angestellt hat. Ein Lied ist gerade zu Ende gegangen, und der Moderator stellt eine Frage:",
+    riddle: "Kaum ist es November oder Dezember im Kalender,<br>hört man wieder Last Christmas aus jedem Radiosender.<br>Kaum sind die letzten Töne verklungen, sagt mal,<br>wer hat diesen Song gesungen?",
+    question: "Schreib den Namen der Gruppe.",
+    label: "Gruppe",
+    placeholder: "Name der Gruppe",
+    inputmode: "text",
+    answers: ["Wham", "Die Gruppe Wham", "Wham!"],
+    hints: [
+      "Das Lied erschien 1984.",
+      "Die Band bestand aus zwei Männern, und George Michael war einer davon."
+    ],
+    success: "Das Radio verstummt. In der Ecke steht der Weihnachtsbaum, und unter den Zweigen liegt ein Umschlag."
+  },
+  {
     title: "Der Weihnachtsbaum",
     scene: "In der Stube steht der Weihnachtsbaum, schon ganz geschmückt. Unter den Zweigen liegt ein Umschlag. Der Weihnachtsmann hat darauf geschrieben, dass er nur aufgeht, wenn die Rechnung stimmt. Schau genau hin:",
     svg: TREE_SVG,
@@ -143,7 +158,22 @@ const ROOMS = [
       "Fang bei den Geschenken an und folge dem Weg nach oben.",
       "Nicht jede Öffnung oben ist auch wirklich ein Gang."
     ],
-    success: "Die Treppe nach oben ist frei. Oben im Zimmer liegt ein Fotoalbum auf dem Tisch."
+    success: "Die Treppe nach oben ist frei. Oben in der Küche riecht es nach Gewürzen."
+  },
+  {
+    title: "Die Küche",
+    scene: "Die Küche riecht nach Gewürzen. Auf dem Tisch steht ein Teller, und darauf liegt ein Zettel mit einem Rätsel:",
+    riddle: "Bin süß und braun, komm’ aus dem Haus,<br>die Fenster rund, der Rauch geht aus.<br>Mit Zucker weiß, verziert wie fein,<br>bin ich ein Häuschen, süß und klein.",
+    question: "Was ist es?",
+    label: "Lösung",
+    placeholder: "Lösung",
+    inputmode: "text",
+    answers: ["Lebkuchenhaus", "Ein Lebkuchenhaus"],
+    hints: [
+      "Es steht zur Weihnachtszeit oft auf dem Tisch und hat Zuckerguss.",
+      "Das Wort besteht aus Lebkuchen und einem Wort für ein Gebäude."
+    ],
+    success: "Der Teller ist leer, und im Flur geht das Licht an. Oben im Zimmer wartet das Fotoalbum."
   },
   {
     title: "Das Fotoalbum",
@@ -220,7 +250,7 @@ function viewIntro() {
     <section class="card">
       <h1>Die Nacht vor Weihnachten</h1>
       <p class="lead">Heiligabend, kurz nach Mitternacht. Im alten Haus ist es still, nur der Ofen knackt. Der Weihnachtsmann war hier, hat aber sein Päckchen für dich liegen lassen und alle Türen hinter sich zugemacht.</p>
-      <p class="lead">Fünf Rätsel stehen zwischen dir und dem Päckchen. Du kommst nur weiter, wenn du das Rätsel im aktuellen Raum löst. Dein Fortschritt wird auf diesem Gerät gespeichert.</p>
+      <p class="lead">Sieben Rätsel stehen zwischen dir und dem Päckchen. Du kommst nur weiter, wenn du das Rätsel im aktuellen Raum löst. Dein Fortschritt wird auf diesem Gerät gespeichert.</p>
       <button class="btn wide" data-action="start">Die Suche beginnt</button>
     </section>`;
 }
