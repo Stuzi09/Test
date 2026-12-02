@@ -226,6 +226,9 @@ const ROOMS = [
   }
 ];
 
+// Text für die Startseite, folgt noch.
+const INTRO_TEXT = "";
+
 const fresh = () => ({
   started: false,
   room: 0,
@@ -281,12 +284,11 @@ function header() {
 }
 
 function viewIntro() {
-  return header() + `
+  // Startseite: nur der Text für Luisa und der Start-Knopf.
+  return `
     <section class="card">
-      <h1>Rätsel für Luisa</h1>
-      <p class="lead">Heiligabend, kurz nach Mitternacht. Luisa, du bist spät heimgekommen, und im alten Haus ist es still. Nur der Ofen knackt, und irgendwo tickt eine Uhr. Der Weihnachtsmann war hier, hat aber dein Päckchen liegen lassen und alle Türen hinter sich zugemacht.</p>
-      <p class="lead">Neun Rätsel stehen zwischen dir und dem Päckchen. Der Weihnachtsmann hat in jedem Raum einen Zettel versteckt, und den nächsten findest du erst, wenn du den aktuellen löst. Lass dir Zeit, es ist eine lange Nacht. Dein Fortschritt wird auf diesem Gerät gespeichert.</p>
-      <button class="btn wide" data-action="start">Die Suche beginnt</button>
+      <div class="letter">${INTRO_TEXT}</div>
+      <button class="btn wide" data-action="start">Anfangen</button>
     </section>`;
 }
 
