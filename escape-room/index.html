@@ -70,6 +70,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .picture svg { display: block; width: 100%; height: auto; max-width: 100%; }
 .wall { fill: none; stroke: var(--fg); stroke-width: 3; stroke-linecap: round; }
 .lbl { fill: var(--accent); font: 700 20px var(--serif); }
+.letter { min-height: 140px; margin: 6px 0 18px; font: 18px/1.6 var(--serif); }
 .shake { animation: shake .4s; }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
@@ -217,6 +218,11 @@ const ROOMS = [
       "Die ersten beiden Ziffern ergeben zusammen 10, und die zweite ist 9. Welche Zahl fehlt vorne?"
     ],
     success: "Das Schloss klickt auf, und die Tür schwingt nach innen. Das Päckchen liegt da, mit einer Schleife, die schon ein bisschen schief sitzt. Auf der Karte daneben steht nur ein Satz vom Weihnachtsmann."
+  },
+  {
+    page: true,
+    eyebrow: "Die Karte",
+    text: ""
   }
 ];
 
@@ -316,6 +322,17 @@ function viewPlay() {
     <div class="foot"><button class="btn ghost" data-action="reset">Neu anfangen</button></div>`;
 }
 
+function viewPage(i) {
+  const page = ROOMS[i];
+  const last = i === ROOMS.length - 1;
+  return header() + `
+    <section class="card">
+      <p class="eyebrow">${page.eyebrow}</p>
+      <div class="letter">${page.text}</div>
+      <button class="btn wide" data-action="pageNext">${last ? "Zum Ausgang" : "Weiter"}</button>
+    </section>`;
+}
+
 function viewSolved(i) {
   const last = i === ROOMS.length - 1;
   const label = last ? "Zum Ausgang" : "Weiter zu Raum " + (i + 2);
@@ -349,6 +366,7 @@ function render(keepDraft) {
   if (!state.started) html = viewIntro();
   else if (state.justSolved !== null) html = viewSolved(state.justSolved);
   else if (state.room >= ROOMS.length) html = viewEnd();
+  else if (ROOMS[state.room].page) html = viewPage(state.room);
   else html = viewPlay();
   app.innerHTML = html;
   const input = document.getElementById("answer");
@@ -427,6 +445,11 @@ document.addEventListener("click", (e) => {
     clearTimeout(armed);
     armed = null;
     state = fresh();
+    saveState();
+    render();
+  } else if (action === "pageNext") {
+    state.room++;
+    if (state.room >= ROOMS.length) state.finishedAt = Date.now();
     saveState();
     render();
   } else if (action === "again") {
