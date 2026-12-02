@@ -66,6 +66,10 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .stat { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 4px; min-width: 0; }
 .stat dt { font: 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .stat dd { margin: 4px 0 0; font: 700 30px/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+.picture { margin: 6px 0 16px; padding: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+.picture svg { display: block; width: 100%; height: auto; max-width: 100%; }
+.wall { fill: none; stroke: var(--fg); stroke-width: 3.5; stroke-linecap: round; }
+.lbl { fill: var(--accent); font: 700 20px var(--serif); }
 .shake { animation: shake .4s; }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
@@ -76,6 +80,9 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 <script>
 const KEY = "verschlossener-keller-v1";
 const ARTICLES = ["der", "die", "das", "ein", "eine", "einen", "dem", "den"];
+
+const TREE_SVG = `<svg viewBox="0 0 300 306" role="img" aria-label="Weihnachtsbaum mit Kugeln, Kerzen und Zuckerstangen"><rect x="138" y="266" width="24" height="34" fill="#6b4a2b"/><polygon points="150,40 92,128 208,128" fill="#2f6b3f" stroke="#1d4a2a" stroke-width="1.5"/><polygon points="150,88 66,200 234,200" fill="#2f6b3f" stroke="#1d4a2a" stroke-width="1.5"/><polygon points="150,150 42,268 258,268" fill="#2f6b3f" stroke="#1d4a2a" stroke-width="1.5"/><circle cx="145.9" cy="110.3" r="7" fill="#c0392b" stroke="#6e1a12" stroke-width="1.2"/><circle cx="143.5" cy="107.9" r="1.8" fill="#fff" opacity=".55"/><rect x="143.9" y="100.3" width="4" height="3" fill="#b8a25a"/><path d="M156.8 201.9V190.9a3.5 3.5 0 0 1 7 0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M156.8 201.9V190.9a3.5 3.5 0 0 1 7 0" fill="none" stroke="#c0392b" stroke-width="3.4" stroke-dasharray="2 2"/><circle cx="134.5" cy="135.7" r="7" fill="#c0392b" stroke="#6e1a12" stroke-width="1.2"/><circle cx="132.1" cy="133.3" r="1.8" fill="#fff" opacity=".55"/><rect x="132.5" y="125.69999999999999" width="4" height="3" fill="#b8a25a"/><rect x="148.1" y="56.0" width="6" height="12" rx="1" fill="#f5efe0" stroke="#b9ad93" stroke-width=".8"/><ellipse cx="151.1" cy="53.0" rx="2.6" ry="4" fill="#ffb83a"/><circle cx="186.4" cy="214.2" r="7" fill="#e2b84a" stroke="#8a6418" stroke-width="1.2"/><circle cx="184.0" cy="211.8" r="1.8" fill="#fff" opacity=".55"/><rect x="184.4" y="204.2" width="4" height="3" fill="#b8a25a"/><circle cx="125.0" cy="217.2" r="7" fill="#e2b84a" stroke="#8a6418" stroke-width="1.2"/><circle cx="122.6" cy="214.8" r="1.8" fill="#fff" opacity=".55"/><rect x="123.0" y="207.2" width="4" height="3" fill="#b8a25a"/><path d="M148.0 234.3V223.3a3.5 3.5 0 0 1 7 0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M148.0 234.3V223.3a3.5 3.5 0 0 1 7 0" fill="none" stroke="#c0392b" stroke-width="3.4" stroke-dasharray="2 2"/><circle cx="166.9" cy="90.3" r="7" fill="#c0392b" stroke="#6e1a12" stroke-width="1.2"/><circle cx="164.5" cy="87.9" r="1.8" fill="#fff" opacity=".55"/><rect x="164.9" y="80.3" width="4" height="3" fill="#b8a25a"/><path d="M135.1 93.0V82.0a3.5 3.5 0 0 1 7 0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M135.1 93.0V82.0a3.5 3.5 0 0 1 7 0" fill="none" stroke="#c0392b" stroke-width="3.4" stroke-dasharray="2 2"/><path d="M148.3 176.4V165.4a3.5 3.5 0 0 1 7 0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M148.3 176.4V165.4a3.5 3.5 0 0 1 7 0" fill="none" stroke="#c0392b" stroke-width="3.4" stroke-dasharray="2 2"/><rect x="212.2" y="239.1" width="6" height="12" rx="1" fill="#f5efe0" stroke="#b9ad93" stroke-width=".8"/><ellipse cx="215.2" cy="236.1" rx="2.6" ry="4" fill="#ffb83a"/><circle cx="96.9" cy="238.0" r="7" fill="#c0392b" stroke="#6e1a12" stroke-width="1.2"/><circle cx="94.5" cy="235.6" r="1.8" fill="#fff" opacity=".55"/><rect x="94.9" y="228.0" width="4" height="3" fill="#b8a25a"/><circle cx="126.6" cy="177.8" r="7" fill="#e2b84a" stroke="#8a6418" stroke-width="1.2"/><circle cx="124.2" cy="175.4" r="1.8" fill="#fff" opacity=".55"/><rect x="124.6" y="167.8" width="4" height="3" fill="#b8a25a"/><circle cx="188.8" cy="241.7" r="7" fill="#c0392b" stroke="#6e1a12" stroke-width="1.2"/><circle cx="186.4" cy="239.3" r="1.8" fill="#fff" opacity=".55"/><rect x="186.8" y="231.7" width="4" height="3" fill="#b8a25a"/><rect x="109.6" y="109.4" width="6" height="12" rx="1" fill="#f5efe0" stroke="#b9ad93" stroke-width=".8"/><ellipse cx="112.6" cy="106.4" rx="2.6" ry="4" fill="#ffb83a"/><circle cx="123.0" cy="247.8" r="7" fill="#c0392b" stroke="#6e1a12" stroke-width="1.2"/><circle cx="120.6" cy="245.4" r="1.8" fill="#fff" opacity=".55"/><rect x="121.0" y="237.8" width="4" height="3" fill="#b8a25a"/><circle cx="183.0" cy="115.9" r="7" fill="#e2b84a" stroke="#8a6418" stroke-width="1.2"/><circle cx="180.6" cy="113.5" r="1.8" fill="#fff" opacity=".55"/><rect x="181.0" y="105.9" width="4" height="3" fill="#b8a25a"/><circle cx="182.8" cy="153.4" r="7" fill="#c0392b" stroke="#6e1a12" stroke-width="1.2"/><circle cx="180.4" cy="151.0" r="1.8" fill="#fff" opacity=".55"/><rect x="180.8" y="143.4" width="4" height="3" fill="#b8a25a"/><polygon points="150.0,6.0 154.1,16.3 165.2,17.1 156.7,24.2 159.4,34.9 150.0,29.0 140.6,34.9 143.3,24.2 134.8,17.1 145.9,16.3" fill="#f2d16b" stroke="#a8842a" stroke-width="1.2"/></svg>`;
+const MAZE_SVG = `<svg viewBox="0 0 400 480" role="img" aria-label="Labyrinth mit den Eingängen A bis F oben und Geschenken unten"><path class="wall" d="M20 416L60 416M60 56L100 56M60 416L100 416M100 416L140 416M140 416L180 416M180 56L220 56M220 416L260 416M260 416L300 416M300 56L340 56M300 416L340 416M340 416L380 416M20 56L20 96M380 56L380 96M20 96L20 136M380 96L380 136M20 136L20 176M380 136L380 176M20 176L20 216M380 176L380 216M20 216L20 256M380 216L380 256M20 256L20 296M380 256L380 296M20 296L20 336M380 296L380 336M20 336L20 376M380 336L380 376M20 376L20 416M380 376L380 416M60 56L60 96M20 96L60 96M140 56L140 96M100 96L140 96M140 96L180 96M220 56L220 96M260 56L260 96M220 96L260 96M300 56L300 96M340 56L340 96M60 96L60 136M60 136L100 136M140 96L140 136M180 96L180 136M220 96L220 136M300 96L300 136M260 136L300 136M340 96L340 136M340 136L380 136M20 176L60 176M60 176L100 176M140 136L140 176M100 176L140 176M220 136L220 176M180 176L220 176M220 176L260 176M300 136L300 176M300 176L340 176M60 216L100 216M140 176L140 216M100 216L140 216M140 216L180 216M220 176L220 216M260 176L260 216M300 176L300 216M340 176L340 216M60 216L60 256M180 216L180 256M140 256L180 256M220 216L220 256M260 256L300 256M340 216L340 256M300 256L340 256M60 256L60 296M100 256L100 296M140 256L140 296M220 256L220 296M180 296L220 296M300 256L300 296M260 296L300 296M60 296L60 336M100 296L100 336M100 336L140 336M180 296L180 336M140 336L180 336M180 336L220 336M260 296L260 336M340 296L340 336M300 336L340 336M340 336L380 336M60 336L60 376M60 376L100 376M140 336L140 376M220 336L220 376M260 336L260 376M220 376L260 376M260 376L300 376M300 376L340 376M180 376L180 416"/><text class="lbl" x="40.0" y="42" text-anchor="middle">A</text><text class="lbl" x="120.0" y="42" text-anchor="middle">B</text><text class="lbl" x="160.0" y="42" text-anchor="middle">C</text><text class="lbl" x="240.0" y="42" text-anchor="middle">D</text><text class="lbl" x="280.0" y="42" text-anchor="middle">E</text><text class="lbl" x="360.0" y="42" text-anchor="middle">F</text><rect x="166.0" y="432" width="36" height="30" rx="2" fill="#b8392f"/><rect x="198.0" y="442" width="34" height="20" rx="2" fill="#d9a441"/><path d="M184.0 432V462M215.0 442V462" stroke="#f2d16b" stroke-width="3"/></svg>`;
 
 const ROOMS = [
   {
@@ -122,6 +129,36 @@ const ROOMS = [
       "Nimm 5 und 8. Was ergibt das?"
     ],
     success: "Der Tresor springt auf. Darin liegt der Schlüssel für die Kellertür, und der Weg nach oben ist frei."
+  },
+  {
+    title: "Der Weihnachtsbaum",
+    scene: "Im Treppenhaus steht ein kleiner Weihnachtsbaum. Jemand hat ihn geschmückt, aber die Kugeln hat niemand gezählt.",
+    svg: TREE_SVG,
+    question: "Wie viele rote Kugeln hängen am Baum?",
+    label: "Anzahl",
+    placeholder: "Zahl",
+    inputmode: "numeric",
+    answers: ["7"],
+    hints: [
+      "Die goldenen Kugeln zählen nicht.",
+      "Zähle die roten Kugeln Etage für Etage, von oben nach unten."
+    ],
+    success: "Unter den Zweigen klebt ein Umschlag mit einem Labyrinth darauf."
+  },
+  {
+    title: "Das Labyrinth",
+    scene: "Auf dem Umschlag ist ein Labyrinth gezeichnet. Am Ende warten Geschenke. Oben gibt es sechs Eingänge, aber nur einer führt bis dorthin.",
+    svg: MAZE_SVG,
+    question: "Durch welchen Buchstaben kommt man zu den Geschenken?",
+    label: "Buchstabe",
+    placeholder: "A bis F",
+    inputmode: "text",
+    answers: ["C"],
+    hints: [
+      "Fang bei den Geschenken an und folge dem Weg nach oben.",
+      "Nicht jede Öffnung oben ist auch wirklich ein Gang."
+    ],
+    success: "Die Treppe nach oben ist frei. Oben liegt ein Fotoalbum auf dem Tisch."
   },
   {
     title: "Das Fotoalbum",
@@ -210,6 +247,7 @@ function viewPlay() {
   if (room.plaque) puzzle = '<div class="plaque">' + room.plaque + '</div>';
   if (room.riddle) puzzle = '<p class="clue">' + room.riddle + '</p>';
   if (room.sequence) puzzle = '<div class="sequence">' + room.sequence + '</div>';
+  if (room.svg) puzzle = '<div class="picture">' + room.svg + '</div>';
 
   const shown = room.hints.slice(0, state.hintsOpen)
     .map(h => '<p class="hint">' + h + '</p>').join("");
