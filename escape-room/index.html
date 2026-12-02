@@ -1,5 +1,5 @@
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>Die Nacht vor Weihnachten</title>
+<title>Das Rätsel für Luisa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Courier+Prime&display=swap">
 <style>
 /* One narrow column, phone first. Palette: a dim cellar lit by a single lamp.
@@ -87,7 +87,7 @@ const MAZE_SVG = `<svg viewBox="0 0 420 522" role="img" aria-label="Labyrinth mi
 const ROOMS = [
   {
     title: "Die Vorratskammer",
-    scene: "Die Tür zur Vorratskammer steht einen Spalt offen, und es riecht nach Zimt. Zwischen den Blechdosen mit Guetzli klemmt ein Zettel vom Weihnachtsmann, in seiner unordentlichen Handschrift: Wer hier steht, hat den ersten Schritt schon getan. Darunter steht das Rätsel:",
+    scene: "Die Tür zur Vorratskammer steht einen Spalt offen, und es riecht nach Zimt und Orangenschalen. Zwischen den Blechdosen mit Guetzli klemmt ein Zettel vom Weihnachtsmann, in seiner unordentlichen Handschrift: Wer hier steht, hat den ersten Schritt schon getan. Darunter steht das Rätsel:",
     riddle: "«Je mehr man davon wegnimmt, desto grösser wird es. Was ist es?»",
     question: "Schreib die Antwort als ein Wort.",
     label: "Antwort",
@@ -98,11 +98,11 @@ const ROOMS = [
       "Denk an etwas, das leer ist.",
       "Man findet es in einer Wand, in einem Socken oder im Emmentaler."
     ],
-    success: "Unter dem Zettel liegt eine zweite Karte mit einer Zahlenreihe. Der Weihnachtsmann hat dazugeschrieben: Die gehört zum alten Tresor im Flur."
+    success: "Unter dem Zettel liegt eine zweite Karte mit einer Zahlenreihe. Der Weihnachtsmann hat dazugeschrieben: Die gehört zum alten Tresor im Flur. Wer ihn zuletzt geöffnet hat, weiss niemand mehr."
   },
   {
     title: "Der alte Tresor",
-    scene: "Im Flur steht ein Tresor, den seit Jahren niemand mehr geöffnet hat. Der Weihnachtsmann hat ihn heute Nacht mit einer Zahlenreihe versehen. Auf der Front ist sie eingraviert, und die letzte Stelle ist leer:",
+    scene: "Im Flur steht ein Tresor, den seit Jahren niemand mehr geöffnet hat. Die Farbe ist abgeblättert, und an der Tür hängt ein Schild, dessen letzten Buchstaben niemand mehr lesen kann. Der Weihnachtsmann hat ihn heute Nacht mit einer Zahlenreihe versehen. Auf der Front ist sie eingraviert, und die letzte Stelle ist leer:",
     sequence: "1, 1, 2, 3, 5, 8, ?",
     question: "Welche Zahl fehlt?",
     label: "Fehlende Zahl",
@@ -113,11 +113,11 @@ const ROOMS = [
       "Jede Zahl ist die Summe der beiden Zahlen davor.",
       "Nimm 5 und 8. Was ergibt das?"
     ],
-    success: "Der Tresor springt auf. Darin liegt ein Schlüssel mit rotem Band, der zu nichts in diesem Haus zu passen scheint. Aus der Stube klingt leise ein Glöckchen herüber."
+    success: "Der Tresor springt auf, schwerfällig, als hätte er lange gewartet. Darin liegt ein Schlüssel mit rotem Band, der zu nichts in diesem Haus zu passen scheint. Aus der Stube klingt leise ein Glöckchen herüber, und du gehst den Gang entlang."
   },
   {
     title: "Das Radio",
-    scene: "Die Stube ist warm, und im Radio läuft ein Lied, obwohl niemand es angestellt hat. Als es verklingt, stellt der Moderator eine Frage. Du hast das Gefühl, dass sie dir gilt:",
+    scene: "Die Stube ist warm, der Kamin glimmt noch. Im Radio läuft ein Lied, obwohl niemand es angestellt hat. Als es verklingt, stellt der Moderator eine Frage. Du hast das Gefühl, dass sie dir gilt:",
     riddle: "Kaum ist es November oder Dezember im Kalender,<br>hört man wieder Last Christmas aus jedem Radiosender.<br>Kaum sind die letzten Töne verklungen, sagt mal,<br>wer hat diesen Song gesungen?",
     question: "Schreib den Namen der Gruppe.",
     label: "Gruppe",
@@ -128,11 +128,11 @@ const ROOMS = [
       "Das Lied erschien 1984.",
       "Die Band bestand aus zwei Männern, und George Michael war einer davon."
     ],
-    success: "Das Radio verstummt. Jetzt siehst du den Weihnachtsbaum in der Ecke, und unter seinen Zweigen liegt etwas Weisses."
+    success: "Das Radio verstummt, und es wird sehr still. Jetzt siehst du den Weihnachtsbaum in der Ecke, und unter seinen Zweigen liegt etwas Weisses. Ein Glöckchen am Baum bimmelt einmal, ganz leise."
   },
   {
     title: "Der Weihnachtsbaum",
-    scene: "Der Weihnachtsbaum steht in der Ecke, schon ganz geschmückt. Unter den Zweigen liegt ein Umschlag mit dem Namen des Weihnachtsmanns darauf. Er hat geschrieben: Der Umschlag geht nur auf, wenn die Rechnung stimmt. Schau genau hin:",
+    scene: "Der Weihnachtsbaum steht in der Ecke, schon ganz geschmückt. Die Kugeln glänzen im Kerzenlicht, und überall hängen kleine Zuckerstangen. Unter den Zweigen liegt ein Umschlag mit dem Namen des Weihnachtsmanns darauf. Er hat geschrieben: Der Umschlag geht nur auf, wenn die Rechnung stimmt. Schau genau hin:",
     svg: TREE_SVG,
     question: "Wie viele rote Kugeln hängen am Baum? Multipliziere diese Zahl mit der Anzahl der Zuckerstangen.",
     label: "Ergebnis",
@@ -143,11 +143,11 @@ const ROOMS = [
       "Rosa Kugeln sind keine roten Kugeln.",
       "Zuckerstangen erkennst du an den gestreiften Haken. Zähle sie getrennt von den Kugeln."
     ],
-    success: "Der Umschlag ist offen. Darin liegt ein Labyrinth, mit Bleistift gezeichnet. Am Rand steht: Nur ein Weg führt zu den Geschenken."
+    success: "Der Umschlag ist offen. Darin liegt ein Labyrinth, mit Bleistift gezeichnet. Am Rand steht in Schönschrift: Nur ein Weg führt zu den Geschenken. Darunter, kleiner: Gib nicht auf, du bist fast da."
   },
   {
     title: "Das Labyrinth",
-    scene: "Das Labyrinth ist an manchen Stellen verwischt, als hätte jemand beim Zeichnen gelacht. Oben gibt es acht Eingänge, unten warten die Geschenke. Nur ein Eingang führt bis dorthin.",
+    scene: "Das Labyrinth ist an manchen Stellen verwischt, als hätte jemand beim Zeichnen gelacht. Oben gibt es acht Eingänge, unten warten die Geschenke. Nur ein Eingang führt bis dorthin, die anderen enden irgendwo im Nichts.",
     svg: MAZE_SVG,
     question: "Durch welchen Buchstaben kommt man zu den Geschenken?",
     label: "Buchstabe",
@@ -158,11 +158,11 @@ const ROOMS = [
       "Fang bei den Geschenken an und folge dem Weg nach oben.",
       "Nicht jede Öffnung oben ist auch wirklich ein Gang."
     ],
-    success: "Die Treppe nach oben ist frei, und von dort riecht es nach Gewürzen. Du gehst hinauf in die Küche."
+    success: "Die Treppe nach oben ist frei, und von dort riecht es nach Gewürzen. Du gehst hinauf in die Küche, und jede Stufe knarrt ein bisschen anders."
   },
   {
     title: "Die Küche",
-    scene: "Die Küche riecht nach Zimt und Honig. Auf dem Tisch steht ein Teller, und darauf liegt ein Zettel mit einem Rätsel. Der Weihnachtsmann hat es mit Mühe in Reime gebracht:",
+    scene: "Die Küche riecht nach Zimt und Honig. Auf dem Ofen steht noch ein Blech mit Guetzli, und auf dem Tisch wartet ein Teller. Darauf liegt ein Zettel mit einem Rätsel. Der Weihnachtsmann hat es mit Mühe in Reime gebracht:",
     riddle: "Bin süß und braun, komm’ aus dem Haus,<br>die Fenster rund, der Rauch geht aus.<br>Mit Zucker weiß, verziert wie fein,<br>bin ich ein Häuschen, süß und klein.",
     question: "Was ist es?",
     label: "Lösung",
@@ -173,11 +173,11 @@ const ROOMS = [
       "Es steht zur Weihnachtszeit oft auf dem Tisch und hat Zuckerguss.",
       "Das Wort besteht aus Lebkuchen und einem Wort für ein Gebäude."
     ],
-    success: "Der Teller ist leer. Durchs Fenster siehst du den Hof, und dort steht das Rentiergehege mit dem alten Zaun."
+    success: "Der Teller ist leer, und du merkst, wie müde du bist. Durchs Fenster siehst du den Hof im Schnee, und dort steht das Rentiergehege mit dem alten Zaun. Knecht Ruprecht winkt dir mit einer Laterne zu."
   },
   {
     title: "Der Rentierzaun",
-    scene: "Draussen im Hof steht das Rentiergehege. Der Holzzaun ist alt geworden. Knecht Ruprecht ist schon da und hat die Masse auf seinen Schreibblock geschrieben: 15 Meter breit und 10 Meter lang. Jetzt kommt er ins Grübeln und bittet dich um Hilfe:",
+    scene: "Draussen im Hof steht das Rentiergehege, und die Rentiere schnauben in der kalten Luft. Der Holzzaun ist alt geworden. Knecht Ruprecht ist schon da und hat die Masse auf seinen Schreibblock geschrieben: 15 Meter breit und 10 Meter lang. Jetzt kommt er ins Grübeln und bittet dich um Hilfe:",
     question: "Wie viele Meter Holzzaun muss er für den neuen Zaun anfertigen?",
     label: "Meter",
     placeholder: "Zahl",
@@ -187,7 +187,7 @@ const ROOMS = [
       "Der Zaun läuft einmal rund um das Gehege.",
       "Die gegenüberliegenden Seiten sind gleich lang."
     ],
-    success: "Knecht Ruprecht strahlt und legt den Schreibblock weg. Im Haus geht das Licht an. Oben im Zimmer wartet ein Fotoalbum auf dich."
+    success: "Knecht Ruprecht strahlt, legt den Schreibblock weg und klopft dir auf die Schulter. Im Haus geht das Licht an. Oben im Zimmer wartet ein Fotoalbum auf dich, und jemand hat ein Lesezeichen hineingelegt."
   },
   {
     title: "Das Fotoalbum",
@@ -201,11 +201,11 @@ const ROOMS = [
       "Schreib Tag, Monat und Jahr. Punkte und Leerzeichen zählen nicht.",
       "Es war im März, und das Jahr war 2022."
     ],
-    success: "Zwischen den Fotos klebt ein Zettel vom Weihnachtsmann: Das Geschenkzimmer liegt am Ende des Flurs. Wer bis dorthin kommt, braucht nur noch den Code."
+    success: "Zwischen den Fotos klebt ein Zettel vom Weihnachtsmann: Das Geschenkzimmer liegt am Ende des Flurs. Wer bis dorthin kommt, braucht nur noch den Code. Auf der Rückseite steht: Ihr seid auf dem richtigen Weg."
   },
   {
     title: "Das Geschenkzimmer",
-    scene: "Am Ende des Flurs ist die Tür zum Geschenkzimmer. Sie hat ein Zahlenschloss mit fünf Ziffern. Der Weihnachtsmann hat den Code auf einen Zettel geschrieben, aber der Zettel ist nass geworden, und nur noch diese Sätze sind lesbar:",
+    scene: "Am Ende des Flurs ist die Tür zum Geschenkzimmer. Sie hat ein Zahlenschloss mit fünf Ziffern, und das Holz riecht nach Tannennadeln. Der Weihnachtsmann hat den Code auf einen Zettel geschrieben, aber der Zettel ist nass geworden, und nur noch diese Sätze sind lesbar:",
     riddle: "Die Quersumme aller fünf Ziffern ist 25.<br>Die zweite und die dritte Ziffer sind gleich und grösser als 8.<br>Die ersten beiden Ziffern ergeben zusammen 10.<br>Die letzte Ziffer ist doppelt so gross wie die vierte.",
     question: "Welcher Code öffnet die Tür?",
     label: "Code",
@@ -216,7 +216,7 @@ const ROOMS = [
       "Welche einstellige Zahl ist grösser als 8?",
       "Die ersten beiden Ziffern ergeben zusammen 10, und die zweite ist 9. Welche Zahl fehlt vorne?"
     ],
-    success: "Das Schloss klickt auf, und die Tür schwingt nach innen. Das Päckchen liegt da. Auf der Karte daneben steht nur ein Satz vom Weihnachtsmann."
+    success: "Das Schloss klickt auf, und die Tür schwingt nach innen. Das Päckchen liegt da, mit einer Schleife, die schon ein bisschen schief sitzt. Auf der Karte daneben steht nur ein Satz vom Weihnachtsmann."
   }
 ];
 
@@ -277,9 +277,9 @@ function header() {
 function viewIntro() {
   return header() + `
     <section class="card">
-      <h1>Die Nacht vor Weihnachten</h1>
-      <p class="lead">Heiligabend, kurz nach Mitternacht. Du bist spät heimgekommen, und im alten Haus ist es still. Nur der Ofen knackt. Der Weihnachtsmann war hier, hat aber dein Päckchen liegen lassen und alle Türen hinter sich zugemacht.</p>
-      <p class="lead">Neun Rätsel stehen zwischen dir und dem Päckchen. Der Weihnachtsmann hat in jedem Raum einen Zettel versteckt, und den nächsten findest du erst, wenn du den aktuellen löst. Dein Fortschritt wird auf diesem Gerät gespeichert.</p>
+      <h1>Das Rätsel für Luisa</h1>
+      <p class="lead">Heiligabend, kurz nach Mitternacht. Luisa, du bist spät heimgekommen, und im alten Haus ist es still. Nur der Ofen knackt, und irgendwo tickt eine Uhr. Der Weihnachtsmann war hier, hat aber dein Päckchen liegen lassen und alle Türen hinter sich zugemacht.</p>
+      <p class="lead">Neun Rätsel stehen zwischen dir und dem Päckchen. Der Weihnachtsmann hat in jedem Raum einen Zettel versteckt, und den nächsten findest du erst, wenn du den aktuellen löst. Lass dir Zeit, es ist eine lange Nacht. Dein Fortschritt wird auf diesem Gerät gespeichert.</p>
       <button class="btn wide" data-action="start">Die Suche beginnt</button>
     </section>`;
 }
@@ -334,7 +334,7 @@ function viewEnd() {
     <section class="card">
       <p class="eyebrow">Geschenkzimmer</p>
       <h1>Frohe Weihnachten.</h1>
-      <p class="lead">Du sitzt mit dem Päckchen auf dem Boden des Geschenkzimmers. Draussen schneit es, und im Haus ist es warm.</p>
+      <p class="lead">Du sitzt mit dem Päckchen auf dem Boden des Geschenkzimmers. Draussen schneit es, im Haus ist es warm, und der Ofen knackt wieder leise.</p>
       <dl class="stats">
         <div class="stat"><dt>Zeit</dt><dd>${fmt(spent)}</dd></div>
         <div class="stat"><dt>Hinweise</dt><dd>${state.hintsUsed}</dd></div>
