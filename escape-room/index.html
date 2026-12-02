@@ -201,7 +201,22 @@ const ROOMS = [
       "Schreib Tag, Monat und Jahr. Punkte und Leerzeichen zählen nicht.",
       "Es war im März, und das Jahr war 2022."
     ],
-    success: "Die Tür zum Geschenkzimmer geht auf. Auf dem Tisch liegt das Päckchen, und daneben eine Karte vom Weihnachtsmann."
+    success: "Zwischen den Fotos klebt ein Zettel. Die Tür zum Geschenkzimmer hat ein Zahlenschloss, und dort steht der letzte Code."
+  },
+  {
+    title: "Das Geschenkzimmer",
+    scene: "Die Tür zum Geschenkzimmer hat ein Zahlenschloss mit fünf Ziffern. Der Weihnachtsmann hat den Code auf einen Zettel geschrieben, aber der Zettel ist nass geworden. Nur noch diese Sätze sind lesbar:",
+    riddle: "Die Quersumme aller fünf Ziffern ist 25.<br>Die zweite und die dritte Ziffer sind gleich und grösser als 8.<br>Die ersten beiden Ziffern ergeben zusammen 10.<br>Die letzte Ziffer ist doppelt so gross wie die vierte.",
+    question: "Welcher Code öffnet die Tür?",
+    label: "Code",
+    placeholder: "Fünf Ziffern",
+    inputmode: "numeric",
+    answers: ["19924"],
+    hints: [
+      "Welche einstellige Zahl ist grösser als 8?",
+      "Die ersten beiden Ziffern ergeben zusammen 10, und die zweite ist 9. Welche Zahl fehlt vorne?"
+    ],
+    success: "Das Schloss klickt auf. Das Päckchen liegt unter dem Baum, und der Weihnachtsmann hat eine Karte dazugelegt."
   }
 ];
 
@@ -264,7 +279,7 @@ function viewIntro() {
     <section class="card">
       <h1>Die Nacht vor Weihnachten</h1>
       <p class="lead">Heiligabend, kurz nach Mitternacht. Im alten Haus ist es still, nur der Ofen knackt. Der Weihnachtsmann war hier, hat aber sein Päckchen für dich liegen lassen und alle Türen hinter sich zugemacht.</p>
-      <p class="lead">Acht Rätsel stehen zwischen dir und dem Päckchen. Du kommst nur weiter, wenn du das Rätsel im aktuellen Raum löst. Dein Fortschritt wird auf diesem Gerät gespeichert.</p>
+      <p class="lead">Neun Rätsel stehen zwischen dir und dem Päckchen. Du kommst nur weiter, wenn du das Rätsel im aktuellen Raum löst. Dein Fortschritt wird auf diesem Gerät gespeichert.</p>
       <button class="btn wide" data-action="start">Die Suche beginnt</button>
     </section>`;
 }
